@@ -28,4 +28,6 @@ I started in 2017 writing **Pawn** plugins for CS 1.6 servers. Fifty-plus of the
 
 <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ethemdemirkaya/ethemdemirkaya/output/snake-card-light.svg" /><img width="100%" alt="Contribution graph eaten by a snake" src="https://raw.githubusercontent.com/ethemdemirkaya/ethemdemirkaya/output/snake-card.svg" /></picture>
 
+<picture><source media="(prefers-color-scheme: light)" srcset="https://readme-counter.ethemdemirkaya.workers.dev/views.svg?theme=light" /><img width="100%" alt="Profile views" src="https://readme-counter.ethemdemirkaya.workers.dev/views.svg" /></picture>
+
 <picture><source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg" /><img src="assets/footer.svg" width="100%" alt="Thanks for stopping by" /></picture>
