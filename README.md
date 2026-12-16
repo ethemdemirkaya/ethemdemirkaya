@@ -20,7 +20,7 @@ I started in 2017 writing **Pawn** plugins for CS 1.6 servers. Fifty-plus of the
 
 <img src="assets/sec-stack.svg" width="100%" alt="02 Stack" />
 
-<img src="assets/stack.svg" width="100%" alt="Languages: PHP, JavaScript, TypeScript, Rust, C#, Dart, SQL, Pawn, C++, HTML, CSS, SCSS. Frameworks and tools: Laravel, React, Next.js, Tailwind CSS, Vite, Bootstrap, Tauri, Svelte, .NET / WinForms, Flutter, MySQL, SQL Server, Docker, Cloudflare, Git, Postman, VS Code, Visual Studio." />
+<img src="assets/stack.svg" width="100%" alt="Languages: PHP, JavaScript, TypeScript, Rust, C#, Dart, SQL, Pawn, C++, HTML, CSS, SCSS. Frameworks and tools: Laravel, React, Next.js, Tailwind CSS, Vite, Bootstrap, Tauri, Svelte, .NET / WinForms, Flutter, MySQL, SQL Server, Docker, Cloudflare, Git, Postman." />
 
 <img src="assets/sec-activity.svg" width="100%" alt="03 Activity" />
 
