@@ -24,7 +24,7 @@ I started in 2017 writing **Pawn** plugins for CS 1.6 servers. Fifty-plus of the
 
 <img src="assets/sec-activity.svg" width="100%" alt="03 Activity" />
 
-<img width="100%" alt="GitHub streak" src="https://streak-stats.demolab.com?user=ethemdemirkaya&card_width=1200&border_radius=16&background=0B0E14&border=1F2630&stroke=1F2630&ring=FF7A1A&fire=FF7A1A&currStreakNum=E6EDF3&sideNums=E6EDF3&currStreakLabel=FF7A1A&sideLabels=8B949E&dates=5C6773" />
+<img width="100%" alt="GitHub streak" src="https://streak-stats.demolab.com?user=ethemdemirkaya&card_width=860&border_radius=16&background=0B0E14&border=1F2630&stroke=1F2630&ring=FF7A1A&fire=FF7A1A&currStreakNum=E6EDF3&sideNums=E6EDF3&currStreakLabel=FF7A1A&sideLabels=8B949E&dates=5C6773" />
 
 <img width="100%" alt="Contribution graph eaten by a snake" src="https://raw.githubusercontent.com/ethemdemirkaya/ethemdemirkaya/output/snake-card.svg" />
 

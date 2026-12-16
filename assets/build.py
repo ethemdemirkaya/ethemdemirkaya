@@ -44,7 +44,7 @@ STYLE = f"""<style>
 
 
 def w_sans(t, size):
-    return len(t) * size * 0.5
+    return len(t) * size * 0.52
 
 
 def w_mono(t, size):
@@ -116,40 +116,43 @@ def icon_body(label):
     return _icon_cache[slug]
 
 
-def chip(x, y, label, size=15, h=34):
+def chip(x, y, label, size=20, h=44):
     """Logolu chip. (svg, genişlik) döner."""
     c = ICON_COLOR.get(label, COLORS.get(label, MUTED))
     body = icon_body(label)
-    isz = round(h * 0.53)
+    isz = round(h * 0.52)
     if body:
-        mark = (f'<svg x="{x+12}" y="{y+(h-isz)/2:.1f}" width="{isz}" height="{isz}" viewBox="0 0 24 24">'
+        mark = (f'<svg x="{x+13}" y="{y+(h-isz)/2:.1f}" width="{isz}" height="{isz}" viewBox="0 0 24 24">'
                 f'<g fill="{c}">{body}</g></svg>')
-        tx = x + 12 + isz + 9
+        tx = x + 13 + isz + 10
     else:
-        mark = f'<circle cx="{x+16}" cy="{y+h/2}" r="5" fill="{c}"/>'
-        tx = x + 27
-    w = (tx - x) + w_sans(label, size) + 14
-    svg = (f'<rect x="{x}" y="{y}" width="{w:.0f}" height="{h}" rx="9" fill="{CHIP}" stroke="{LINE}"/>' + mark +
+        mark = f'<circle cx="{x+18}" cy="{y+h/2}" r="6" fill="{c}"/>'
+        tx = x + 32
+    w = (tx - x) + w_sans(label, size) + 16
+    svg = (f'<rect x="{x}" y="{y}" width="{w:.0f}" height="{h}" rx="11" fill="{CHIP}" stroke="{LINE}"/>' + mark +
            f'<text x="{tx}" y="{y+h/2+size*0.35:.1f}" class="s" font-size="{size}" fill="{TEXT}">{esc(label)}</text>')
     return svg, w
 
 
+BAR = 54  # pencere başlık çubuğu yüksekliği
+
+
 def window_bar(w, filename):
-    return (f'<rect width="{w}" height="44" fill="{PANEL}"/><path d="M0 44.5H{w}" stroke="{LINE}"/>'
-            f'<circle cx="26" cy="22" r="6" fill="#FF5F57"/><circle cx="46" cy="22" r="6" fill="#FEBC2E"/>'
-            f'<circle cx="66" cy="22" r="6" fill="#28C840"/>'
-            f'<text x="{w/2}" y="27" text-anchor="middle" class="m" font-size="13" fill="{MUTED}">{esc(filename)}</text>')
+    return (f'<rect width="{w}" height="{BAR}" fill="{PANEL}"/><path d="M0 {BAR}.5H{w}" stroke="{LINE}"/>'
+            f'<circle cx="30" cy="{BAR/2}" r="7" fill="#FF5F57"/><circle cx="54" cy="{BAR/2}" r="7" fill="#FEBC2E"/>'
+            f'<circle cx="78" cy="{BAR/2}" r="7" fill="#28C840"/>'
+            f'<text x="{w/2}" y="{BAR/2+6}" text-anchor="middle" class="m" font-size="17" fill="{MUTED}">{esc(filename)}</text>')
 
 
 # ---------------------------------------------------------------- header
 def header():
-    W, H = 1200, 340
+    W, H = 1200, 370
     chips = ["Kayseri, Türkiye", "Software Eng. @ Kayseri Univ.", "ex-Jotform intern"]
     cx, chip_svg = 64, ""
     for c in chips:
-        w = 26 + w_mono(c, 13)
-        chip_svg += (f'<rect x="{cx}" y="244" width="{w:.0f}" height="32" rx="16" fill="none" stroke="#2A323D"/>'
-                     f'<text x="{cx+13}" y="265" class="m" font-size="13" fill="{MUTED}">{esc(c)}</text>')
+        w = 30 + w_mono(c, 15)
+        chip_svg += (f'<rect x="{cx}" y="266" width="{w:.0f}" height="38" rx="19" fill="none" stroke="#2A323D"/>'
+                     f'<text x="{cx+15}" y="290" class="m" font-size="15" fill="{MUTED}">{esc(c)}</text>')
         cx += w + 10
 
     kw, st, fn, cm, tx = ACCENT, MINT, SKY, DIM, "#C9D1D9"
@@ -161,28 +164,29 @@ def header():
         [("    me.", tx), ("ship", fn), ("(); ", tx), ("// since 2017", cm)],
         [("}", tx)],
     ]
-    wx, wy, ww, wh = 760, 52, 380, 236
+    wx, wy, ww, wh = 748, 44, 412, 282
     lines = ""
+    step = 30
     for i, parts in enumerate(code):
-        y = wy + 74 + i * 25
+        y = wy + 84 + i * step
         spans = "".join(f'<tspan fill="{c}">{esc(t)}</tspan>' for t, c in parts)
-        lines += (f'<text x="{wx+22}" y="{y}" class="m" font-size="12" fill="{DIM}">{i+1}</text>'
-                  f'<text x="{wx+46}" y="{y}" class="m" font-size="13.5" xml:space="preserve">{spans}</text>')
-    last_y = wy + 74 + 5 * 25
-    editor = (f'<g class="rise d2"><rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="12" fill="{PANEL}" stroke="{LINE}"/>'
-              f'<circle cx="{wx+22}" cy="{wy+22}" r="5" fill="#FF5F57"/><circle cx="{wx+40}" cy="{wy+22}" r="5" fill="#FEBC2E"/>'
-              f'<circle cx="{wx+58}" cy="{wy+22}" r="5" fill="#28C840"/>'
-              f'<text x="{wx+ww-22}" y="{wy+26}" text-anchor="end" class="m" font-size="12" fill="{DIM}">main.rs</text>'
-              f'<path d="M{wx} {wy+42.5}H{wx+ww}" stroke="{LINE}"/>{lines}'
-              f'<rect class="cur" x="{wx+58}" y="{last_y-13}" width="8" height="16" fill="{ACCENT}"/></g>')
+        lines += (f'<text x="{wx+20}" y="{y}" class="m" font-size="14" fill="{DIM}">{i+1}</text>'
+                  f'<text x="{wx+44}" y="{y}" class="m" font-size="16.5" xml:space="preserve">{spans}</text>')
+    last_y = wy + 84 + 5 * step
+    editor = (f'<g class="rise d2"><rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="14" fill="{PANEL}" stroke="{LINE}"/>'
+              f'<circle cx="{wx+24}" cy="{wy+24}" r="6" fill="#FF5F57"/><circle cx="{wx+44}" cy="{wy+24}" r="6" fill="#FEBC2E"/>'
+              f'<circle cx="{wx+64}" cy="{wy+24}" r="6" fill="#28C840"/>'
+              f'<text x="{wx+ww-22}" y="{wy+29}" text-anchor="end" class="m" font-size="15" fill="{DIM}">main.rs</text>'
+              f'<path d="M{wx} {wy+47.5}H{wx+ww}" stroke="{LINE}"/>{lines}'
+              f'<rect class="cur" x="{wx+60}" y="{last_y-15}" width="10" height="19" fill="{ACCENT}"/></g>')
 
-    body = f"""<rect width="5" height="{H}" fill="{ACCENT}"/>
+    body = f"""<rect width="6" height="{H}" fill="{ACCENT}"/>
 <g class="rise">
-<text x="64" y="90" class="m" font-size="14" letter-spacing="3" fill="{ACCENT}">FULL-STACK DEVELOPER</text>
-<text x="62" y="166" class="s" font-size="64" font-weight="700" fill="{TEXT}">Ethem Demirkaya</text>
+<text x="64" y="94" class="m" font-size="18" letter-spacing="3" fill="{ACCENT}">FULL-STACK DEVELOPER</text>
+<text x="61" y="176" class="s" font-size="68" font-weight="700" fill="{TEXT}">Ethem Demirkaya</text>
 </g>
 <g class="rise d1">
-<text x="64" y="210" class="s" font-size="22" fill="#A8B3BF">Laravel &amp; React on the web <tspan fill="{DIM}">·</tspan> Rust on the desktop</text>
+<text x="64" y="226" class="s" font-size="26" fill="#A8B3BF">Laravel &amp; React on the web <tspan fill="{DIM}">·</tspan> Rust on the desktop</text>
 {chip_svg}
 </g>
 {editor}"""
@@ -192,12 +196,12 @@ def header():
 
 # ---------------------------------------------------------------- section titles
 def section(num, title, note, fname):
-    W, H = 1200, 72
-    tw = w_sans(title, 26)
-    body = (f'<text x="32" y="45" class="m" font-size="15" fill="{ACCENT}">{num}</text>'
-            f'<text x="72" y="46" class="s" font-size="26" font-weight="600" fill="{TEXT}">{esc(title)}</text>'
-            f'<path d="M{72+tw+24:.0f} 37.5H{W-40-w_mono(note,13):.0f}" stroke="{LINE}"/>'
-            f'<text x="{W-32}" y="42" text-anchor="end" class="m" font-size="13" fill="{DIM}">{esc(note)}</text>')
+    W, H = 1200, 88
+    tw = w_sans(title, 34)
+    body = (f'<text x="34" y="55" class="m" font-size="20" fill="{ACCENT}">{num}</text>'
+            f'<text x="84" y="57" class="s" font-size="34" font-weight="600" fill="{TEXT}">{esc(title)}</text>'
+            f'<path d="M{84+tw+28:.0f} 45.5H{W-56-w_mono(note,18):.0f}" stroke="{LINE}"/>'
+            f'<text x="{W-34}" y="51" text-anchor="end" class="m" font-size="18" fill="{DIM}">{esc(note)}</text>')
     save(fname, frame(W, H, body, f"{num} {title}"))
 
 
@@ -221,25 +225,25 @@ STACK = [
 
 def stack():
     W = 1200
-    y = 44 + 40
+    y = BAR + 50
     body = ""
     for gi, (group, rows) in enumerate(STACK):
         if gi:
-            body += f'<path d="M40 {y-10}.5H{W-40}" stroke="{LINE}" stroke-dasharray="3 5"/>'
-            y += 22
-        body += f'<text x="40" y="{y}" class="m" font-size="12" letter-spacing="2.5" fill="{ACCENT}">{esc(group)}</text>'
-        y += 18
+            body += f'<path d="M40 {y-14}.5H{W-40}" stroke="{LINE}" stroke-dasharray="4 6"/>'
+            y += 28
+        body += f'<text x="40" y="{y}" class="m" font-size="16" letter-spacing="3" fill="{ACCENT}">{esc(group)}</text>'
+        y += 22
         for label, items, note in rows:
-            body += f'<text x="40" y="{y+22}" class="m" font-size="14" fill="{MUTED}">{label}</text>'
-            x = 160
+            body += f'<text x="40" y="{y+28}" class="m" font-size="18" fill="{MUTED}">{label}</text>'
+            x = 172
             for it in items:
                 s, w = chip(x, y, it)
                 body += s
-                x += w + 10
+                x += w + 12
             if note:
-                body += f'<text x="{x+10}" y="{y+22}" class="m" font-size="13" fill="{DIM}">{esc(note)}</text>'
-            y += 46
-        y += 18
+                body += f'<text x="{x+12}" y="{y+28}" class="m" font-size="17" fill="{DIM}">{esc(note)}</text>'
+            y += 56
+        y += 22
     H = y + 6
     body = window_bar(W, "~/stack.toml") + body
     flat = ", ".join(i for _, rows in STACK for _, items, _ in rows for i in items)
@@ -249,24 +253,36 @@ def stack():
 # ---------------------------------------------------------------- buttons
 BUTTONS = [("website", "ethemdemirkaya.com.tr"), ("linkedin", "in/ethem-demirkaya"),
            ("email", "send a message"), ("coffee", "buy me a coffee")]
+BUTTON_ICON = {"linkedin": ("linkedin", "#3B8FE0"), "email": ("gmail", "#EA4335"),
+               "coffee": ("buymeacoffee", "#FFDD00")}
 
 
 def button(key, label):
-    W, H = 280, 64
-    body = (f'<text x="22" y="28" class="m" font-size="11" letter-spacing="2" fill="{ACCENT}">{key.upper()}</text>'
-            f'<text x="22" y="48" class="s" font-size="15" fill="{TEXT}">{esc(label)}</text>'
-            f'<text x="{W-22}" y="40" text-anchor="end" class="s" font-size="18" fill="{DIM}">↗</text>')
+    W, H = 280, 80
+    isz, ix, iy = 30, 20, 25
+    if key in BUTTON_ICON:
+        slug, col = BUTTON_ICON[key]
+        raw = open(os.path.join(ICON_DIR, slug + ".svg"), encoding="utf-8").read()
+        inner = f'<g fill="{col}">{raw[raw.index("</title>") + 8: raw.rindex("</svg>")]}</g>'
+    else:  # website: küre
+        inner = (f'<g fill="none" stroke="{ACCENT}" stroke-width="1.8"><circle cx="12" cy="12" r="10"/>'
+                 f'<ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20M3.6 7h16.8M3.6 17h16.8"/></g>')
+    icon = f'<svg x="{ix}" y="{iy}" width="{isz}" height="{isz}" viewBox="0 0 24 24">{inner}</svg>'
+    tx = ix + isz + 14
+    body = (icon +
+            f'<text x="{tx}" y="34" class="m" font-size="13" letter-spacing="2" fill="{ACCENT}">{key.upper()}</text>'
+            f'<text x="{tx}" y="58" class="s" font-size="18" fill="{TEXT}">{esc(label)}</text>')
     save(f"btn-{key}.svg", frame(W, H, body, f"{key}: {label}"))
 
 
 # ---------------------------------------------------------------- footer
 def footer():
-    W, H = 1200, 96
-    body = (f'<rect y="{H-4}" width="{W}" height="4" fill="{ACCENT}"/>'
-            f'<text x="40" y="54" class="m" font-size="15" fill="{MUTED}"><tspan fill="{ACCENT}">ethem@kayseri</tspan>'
+    W, H = 1200, 104
+    body = (f'<rect y="{H-5}" width="{W}" height="5" fill="{ACCENT}"/>'
+            f'<text x="40" y="58" class="m" font-size="20" fill="{MUTED}"><tspan fill="{ACCENT}">ethem@kayseri</tspan>'
             f'<tspan fill="{DIM}"> ~ $ </tspan>exit 0</text>'
-            f'<rect class="cur" x="{40+w_mono("ethem@kayseri ~ $ exit 0 ", 15):.0f}" y="40" width="9" height="18" fill="{ACCENT}"/>'
-            f'<text x="{W-40}" y="54" text-anchor="end" class="s" font-size="15" fill="{DIM}">thanks for stopping by</text>')
+            f'<rect class="cur" x="{40+w_mono("ethem@kayseri ~ $ exit 0 ", 20):.0f}" y="40" width="11" height="22" fill="{ACCENT}"/>'
+            f'<text x="{W-40}" y="58" text-anchor="end" class="s" font-size="20" fill="{DIM}">thanks for stopping by</text>')
     save("footer.svg", frame(W, H, body, "Thanks for stopping by"))
 
 

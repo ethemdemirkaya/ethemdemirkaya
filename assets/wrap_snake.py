@@ -34,7 +34,7 @@ def main():
     pad = 40
     inner_w = W - pad * 2
     inner_h = vh * inner_w / vw
-    top = 44 + 18
+    top = 54 + 18
     H = round(top + inner_h + 10)
 
     # kök <svg> etiketini konumlanmış iç içe svg'ye çevir
@@ -44,20 +44,20 @@ def main():
     inner = new_tag + raw[len(open_tag):]
 
     legend = ""
-    lx = W - pad - 5 * 16 - 46
-    legend += f'<text x="{lx - 8}" y="27" text-anchor="end" font-family="{MONO}" font-size="12" fill="{DIM}">less</text>'
+    lx = W - pad - 5 * 22 - 52
+    legend += f'<text x="{lx - 10}" y="33" text-anchor="end" font-family="{MONO}" font-size="16" fill="{DIM}">less</text>'
     for i, c in enumerate(["#161B22", "#3A2414", "#6B3512", "#B5530F", "#FF7A1A"]):
-        legend += f'<rect x="{lx + i * 16}" y="16" width="12" height="12" rx="2" fill="{c}"/>'
-    legend += f'<text x="{lx + 5 * 16 + 4}" y="27" font-family="{MONO}" font-size="12" fill="{DIM}">more</text>'
+        legend += f'<rect x="{lx + i * 22}" y="18" width="17" height="17" rx="3" fill="{c}"/>'
+    legend += f'<text x="{lx + 5 * 22 + 6}" y="33" font-family="{MONO}" font-size="16" fill="{DIM}">more</text>'
 
     out = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Contribution graph eaten by a snake">
 <title>Contribution graph eaten by a snake</title>
 <defs><clipPath id="wclip"><rect width="{W}" height="{H}" rx="16"/></clipPath></defs>
 <g clip-path="url(#wclip)">
 <rect width="{W}" height="{H}" fill="{BG}"/>
-<rect width="{W}" height="44" fill="{PANEL}"/><path d="M0 44.5H{W}" stroke="{LINE}"/>
-<circle cx="26" cy="22" r="6" fill="#FF5F57"/><circle cx="46" cy="22" r="6" fill="#FEBC2E"/><circle cx="66" cy="22" r="6" fill="#28C840"/>
-<text x="92" y="27" font-family="{MONO}" font-size="13" fill="{MUTED}">~/snake.rs <tspan fill="{DIM}">— eating a year of commits</tspan></text>
+<rect width="{W}" height="54" fill="{PANEL}"/><path d="M0 54.5H{W}" stroke="{LINE}"/>
+<circle cx="30" cy="27" r="7" fill="#FF5F57"/><circle cx="54" cy="27" r="7" fill="#FEBC2E"/><circle cx="78" cy="27" r="7" fill="#28C840"/>
+<text x="104" y="33" font-family="{MONO}" font-size="17" fill="{MUTED}">~/snake.rs <tspan fill="{DIM}">— eating a year of commits</tspan></text>
 {legend}
 {inner}
 </g>
