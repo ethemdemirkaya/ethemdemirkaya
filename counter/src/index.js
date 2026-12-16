@@ -44,7 +44,7 @@ function card(n, t) {
 <rect width="${W}" height="${H}" fill="${t.BG}"/><rect width="${W}" height="${H}" fill="url(#g)"/>
 ${eye}
 <text x="84" y="44" font-family="${MONO}" font-size="15" letter-spacing="2.5" fill="${t.ACCENT}">PROFILE VIEWS</text>
-<text x="84" y="70" font-family="${MONO}" font-size="17" fill="${t.DIM}">counted live · served by a Cloudflare Worker</text>
+<text x="84" y="70" font-family="${MONO}" font-size="17" fill="${t.DIM}">counted live · served by Cloudflare</text>
 <text x="${W - 40}" y="64" text-anchor="end" font-family="${SANS}" font-size="44" font-weight="700" fill="${t.TEXT}" style="font-variant-numeric:tabular-nums">${num}</text>
 </g>
 <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="16" fill="none" stroke="${t.LINE}"/>
