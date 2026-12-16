@@ -8,16 +8,39 @@ from xml.sax.saxutils import escape as esc
 OUT = os.path.dirname(os.path.abspath(__file__))
 
 # ---------------------------------------------------------------- palette
-BG = "#0B0E14"       # kart zemini
-PANEL = "#11151C"    # iç panel
-CHIP = "#161B22"     # chip zemini
-LINE = "#1F2630"     # kenarlıklar
-TEXT = "#E6EDF3"
-MUTED = "#8B949E"
-DIM = "#5C6773"
-ACCENT = "#FF7A1A"   # Rust turuncusu, tek vurgu rengi
-MINT = "#7EE0B5"
-SKY = "#7CC4FF"
+# Her görsel iki kez üretilir: koyu (x.svg) ve açık (x-light.svg).
+# README <picture> ile ziyaretçinin GitHub temasına göre birini seçer.
+THEMES = {
+    "dark": dict(
+        BG="#0B0E14",       # kart zemini
+        PANEL="#11151C",    # iç panel
+        CHIP="#161B22",     # chip zemini
+        LINE="#1F2630",     # kenarlıklar
+        OUTLINE="#2A323D",  # banner etiketleri
+        TEXT="#E6EDF3", SUB="#A8B3BF", CODE="#C9D1D9",
+        MUTED="#8B949E", DIM="#5C6773",
+        ACCENT="#FF7A1A",   # Rust turuncusu, tek vurgu rengi
+        MINT="#7EE0B5", SKY="#7CC4FF",
+        GRID="#FFFFFF", GRID_OP=".04", GLOW_OP=".22", SUFFIX="",
+    ),
+    "light": dict(
+        BG="#FFFFFF", PANEL="#F6F8FA", CHIP="#F6F8FA", LINE="#D1D9E0", OUTLINE="#D1D9E0",
+        TEXT="#1F2328", SUB="#3D444D", CODE="#1F2328",
+        MUTED="#59636E", DIM="#818B98",
+        ACCENT="#E8590C",   # beyazda okunsun diye biraz koyu turuncu
+        MINT="#0A7F4F", SKY="#0969DA",
+        GRID="#000000", GRID_OP=".035", GLOW_OP=".12", SUFFIX="-light",
+    ),
+}
+THEME = "dark"
+globals().update(THEMES[THEME])
+
+
+def set_theme(name):
+    global THEME
+    THEME = name
+    globals().update(THEMES[name])
+
 
 SANS = "'Segoe UI',-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif"
 MONO = "'JetBrains Mono',SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace"
@@ -55,12 +78,12 @@ def frame(w, h, body, title, desc="", glow=False):
     g = ""
     if glow:
         g = (f'<radialGradient id="glow" cx="82%" cy="10%" r="65%">'
-             f'<stop offset="0" stop-color="{ACCENT}" stop-opacity=".22"/>'
+             f'<stop offset="0" stop-color="{ACCENT}" stop-opacity="{GLOW_OP}"/>'
              f'<stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/></radialGradient>')
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(title)}">
 <title>{esc(title)}</title>{f'<desc>{esc(desc)}</desc>' if desc else ''}
 <defs>{STYLE}
-<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity=".04"/></pattern>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="{GRID}" stroke-opacity="{GRID_OP}"/></pattern>
 <clipPath id="clip"><rect width="{w}" height="{h}" rx="16"/></clipPath>{g}
 </defs>
 <g clip-path="url(#clip)">
@@ -75,6 +98,7 @@ def frame(w, h, body, title, desc="", glow=False):
 
 
 def save(name, svg):
+    name = name.replace(".svg", SUFFIX + ".svg")
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
         f.write(svg)
     print("wrote", name)
@@ -101,6 +125,12 @@ CUSTOM_ICONS = {
 # koyu zeminde okunsun diye bazı marka renkleri açıldı
 ICON_COLOR = {"PHP": "#8892BF", "C#": "#A179DC", "CSS": "#9B6BDB", "TypeScript": "#4A9BEA",
               "MySQL": "#6FB1E3", "Bootstrap": "#9B7BE0", "SQL Server": "#E8534A", ".NET / WinForms": "#9B87FF"}
+# açık temada orijinal marka renkleri; beyazda kaybolanlar koyulaştırıldı
+ICON_COLOR_LIGHT = {"PHP": "#777BB4", "C#": "#68217A", "CSS": "#663399", "TypeScript": "#3178C6",
+                    "Rust": "#1F2328", "Next.js": "#000000", "Tauri": "#D99A00", "Flutter": "#02569B",
+                    "React": "#087EA4", "Pawn": "#A0743C", "MySQL": "#4479A1", "Bootstrap": "#7952B3",
+                    "SQL Server": "#CC2927", ".NET / WinForms": "#512BD4", "Tailwind CSS": "#0891B2",
+                    "Dart": "#0175C2", "JavaScript": "#E2C400"}
 _icon_cache = {}
 
 
@@ -118,7 +148,10 @@ def icon_body(label):
 
 def chip(x, y, label, size=20, h=44):
     """Logolu chip. (svg, genişlik) döner."""
-    c = ICON_COLOR.get(label, COLORS.get(label, MUTED))
+    if THEME == "light":
+        c = ICON_COLOR_LIGHT.get(label, COLORS.get(label, MUTED))
+    else:
+        c = ICON_COLOR.get(label, COLORS.get(label, MUTED))
     body = icon_body(label)
     isz = round(h * 0.52)
     if body:
@@ -151,11 +184,11 @@ def header():
     cx, chip_svg = 64, ""
     for c in chips:
         w = 30 + w_mono(c, 15)
-        chip_svg += (f'<rect x="{cx}" y="266" width="{w:.0f}" height="38" rx="19" fill="none" stroke="#2A323D"/>'
+        chip_svg += (f'<rect x="{cx}" y="266" width="{w:.0f}" height="38" rx="19" fill="none" stroke="{OUTLINE}"/>'
                      f'<text x="{cx+15}" y="290" class="m" font-size="15" fill="{MUTED}">{esc(c)}</text>')
         cx += w + 10
 
-    kw, st, fn, cm, tx = ACCENT, MINT, SKY, DIM, "#C9D1D9"
+    kw, st, fn, cm, tx = ACCENT, MINT, SKY, DIM, CODE
     code = [
         [("fn ", kw), ("main", fn), ("() {", tx)],
         [("    let ", kw), ("me = Dev::", tx), ("new", fn), ("(", tx), ('"ethem"', st), (");", tx)],
@@ -186,7 +219,7 @@ def header():
 <text x="61" y="176" class="s" font-size="68" font-weight="700" fill="{TEXT}">Ethem Demirkaya</text>
 </g>
 <g class="rise d1">
-<text x="64" y="226" class="s" font-size="26" fill="#A8B3BF">Laravel &amp; React on the web <tspan fill="{DIM}">·</tspan> Rust on the desktop</text>
+<text x="64" y="226" class="s" font-size="26" fill="{SUB}">Laravel &amp; React on the web <tspan fill="{DIM}">·</tspan> Rust on the desktop</text>
 {chip_svg}
 </g>
 {editor}"""
@@ -253,15 +286,16 @@ def stack():
 # ---------------------------------------------------------------- buttons
 BUTTONS = [("website", "ethemdemirkaya.com.tr"), ("linkedin", "in/ethem-demirkaya"),
            ("email", "send a message"), ("coffee", "buy me a coffee")]
-BUTTON_ICON = {"linkedin": ("linkedin", "#3B8FE0"), "email": ("gmail", "#EA4335"),
-               "coffee": ("buymeacoffee", "#FFDD00")}
+BUTTON_ICON = {"linkedin": ("linkedin", "#3B8FE0", "#0A66C2"), "email": ("gmail", "#EA4335", "#EA4335"),
+               "coffee": ("buymeacoffee", "#FFDD00", "#C99A00")}
 
 
 def button(key, label):
     W, H = 280, 80
     isz, ix, iy = 30, 20, 25
     if key in BUTTON_ICON:
-        slug, col = BUTTON_ICON[key]
+        slug, col_dark, col_light = BUTTON_ICON[key]
+        col = col_light if THEME == "light" else col_dark
         raw = open(os.path.join(ICON_DIR, slug + ".svg"), encoding="utf-8").read()
         inner = f'<g fill="{col}">{raw[raw.index("</title>") + 8: raw.rindex("</svg>")]}</g>'
     else:  # website: küre
@@ -286,7 +320,7 @@ def footer():
     save("footer.svg", frame(W, H, body, "Thanks for stopping by"))
 
 
-if __name__ == "__main__":
+def build_all():
     header()
     section("01", "About", "whoami", "sec-about.svg")
     section("02", "Stack", "what I build with", "sec-stack.svg")
@@ -295,3 +329,9 @@ if __name__ == "__main__":
     for b in BUTTONS:
         button(*b)
     footer()
+
+
+if __name__ == "__main__":
+    for t in THEMES:
+        set_theme(t)
+        build_all()

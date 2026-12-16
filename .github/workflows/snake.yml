@@ -24,9 +24,12 @@ jobs:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/snake-raw.svg?color_snake=#E6EDF3&color_dots=#161B22,#3A2414,#6B3512,#B5530F,#FF7A1A&color_dot_border=#0B0E14
+            dist/snake-raw-light.svg?color_snake=#1F2328&color_dots=#EBEEF2,#FFD8B8,#FFAD70,#FF7A1A,#C2410C&color_dot_border=#FFFFFF
 
       - name: Wrap snake in README card
-        run: python assets/wrap_snake.py dist/snake-raw.svg dist/snake-card.svg
+        run: |
+          python assets/wrap_snake.py dist/snake-raw.svg dist/snake-card.svg
+          python assets/wrap_snake.py dist/snake-raw-light.svg dist/snake-card-light.svg --light
 
       - name: Push to output branch
         uses: peaceiris/actions-gh-pages@v4

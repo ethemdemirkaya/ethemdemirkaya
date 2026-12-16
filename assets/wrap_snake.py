@@ -1,7 +1,9 @@
 """
 snk'nin ürettiği yılan SVG'sini README'nin koyu kart tasarımına yerleştirir.
 
-  python wrap_snake.py <snk-ciktisi.svg> <cikti.svg> [--recolor]
+  python wrap_snake.py <snk-ciktisi.svg> <cikti.svg> [--light] [--recolor]
+
+--light:   açık tema kartı (snk de açık paletle çalıştırılmalı, bkz. snake.yml)
 
 --recolor: snk'yi özel renklerle çalıştıramadığında (örn. lokal önizleme)
            yeşil paleti turuncu palete çevirir. Workflow'da gerekmez.
@@ -9,22 +11,29 @@ snk'nin ürettiği yılan SVG'sini README'nin koyu kart tasarımına yerleştiri
 import re
 import sys
 
-BG, PANEL, LINE = "#0B0E14", "#11151C", "#1F2630"
-MUTED, DIM, ACCENT = "#8B949E", "#5C6773", "#FF7A1A"
 MONO = "'JetBrains Mono',SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace"
 
-# boş hücre -> en yoğun gün (turuncu tonlar), yılan açık renk
-PALETTE = {"--ce": "#161B22", "--c0": "#161B22", "--c1": "#3A2414", "--c2": "#6B3512",
-           "--c3": "#B5530F", "--c4": "#FF7A1A", "--cs": "#E6EDF3", "--cb": "#0B0E14"}
+# DOTS: boş hücre -> en yoğun gün. snake.yml'deki color_dots ile aynı olmalı.
+THEMES = {
+    "dark": dict(BG="#0B0E14", PANEL="#11151C", LINE="#1F2630", MUTED="#8B949E", DIM="#5C6773",
+                 DOTS=["#161B22", "#3A2414", "#6B3512", "#B5530F", "#FF7A1A"], SNAKE="#E6EDF3"),
+    "light": dict(BG="#FFFFFF", PANEL="#F6F8FA", LINE="#D1D9E0", MUTED="#59636E", DIM="#818B98",
+                  DOTS=["#EBEEF2", "#FFD8B8", "#FFAD70", "#FF7A1A", "#C2410C"], SNAKE="#1F2328"),
+}
 
 
 def main():
     src, dst = sys.argv[1], sys.argv[2]
     raw = open(src, encoding="utf-8").read()
     raw = raw[raw.index("<svg"):]
+    t = THEMES["light" if "--light" in sys.argv else "dark"]
+    BG, PANEL, LINE, MUTED, DIM = t["BG"], t["PANEL"], t["LINE"], t["MUTED"], t["DIM"]
 
     if "--recolor" in sys.argv:
-        for var, col in PALETTE.items():
+        d = t["DOTS"]
+        palette = {"--ce": d[0], "--c0": d[0], "--c1": d[1], "--c2": d[2], "--c3": d[3],
+                   "--c4": d[4], "--cs": t["SNAKE"], "--cb": BG}
+        for var, col in palette.items():
             raw = re.sub(rf"{var}:[^;}}]+", f"{var}:{col}", raw, count=1)
 
     vb = re.search(r'viewBox="([^"]+)"', raw).group(1)
@@ -46,7 +55,7 @@ def main():
     legend = ""
     lx = W - pad - 5 * 22 - 52
     legend += f'<text x="{lx - 10}" y="33" text-anchor="end" font-family="{MONO}" font-size="16" fill="{DIM}">less</text>'
-    for i, c in enumerate(["#161B22", "#3A2414", "#6B3512", "#B5530F", "#FF7A1A"]):
+    for i, c in enumerate(t["DOTS"]):
         legend += f'<rect x="{lx + i * 22}" y="18" width="17" height="17" rx="3" fill="{c}"/>'
     legend += f'<text x="{lx + 5 * 22 + 6}" y="33" font-family="{MONO}" font-size="16" fill="{DIM}">more</text>'
 
