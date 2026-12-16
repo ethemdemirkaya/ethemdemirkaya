@@ -1,8 +1,8 @@
-name: Generate Snake
+name: Generate Snake Card
 
 on:
   schedule:
-    - cron: "0 */24 * * *"
+    - cron: "0 0 * * *"
   workflow_dispatch:
   push:
     branches:
@@ -14,14 +14,19 @@ permissions:
 jobs:
   generate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Generate snake.svg
+      - uses: actions/checkout@v4
+
+      - name: Generate snake (custom palette)
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark
+            dist/snake-raw.svg?color_snake=#E6EDF3&color_dots=#161B22,#3A2414,#6B3512,#B5530F,#FF7A1A&color_dot_border=#0B0E14
+
+      - name: Wrap snake in README card
+        run: python assets/wrap_snake.py dist/snake-raw.svg dist/snake-card.svg
 
       - name: Push to output branch
         uses: peaceiris/actions-gh-pages@v4
@@ -30,4 +35,4 @@ jobs:
           publish_dir: ./dist
           publish_branch: output
           keep_files: true
-          commit_message: "chore: update snake animation"
+          commit_message: "chore: update snake card"
