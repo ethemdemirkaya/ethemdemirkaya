@@ -90,8 +90,7 @@ ICON_SLUG = {
     "Tailwind CSS": "tailwindcss", "Vite": "vite", "Bootstrap": "bootstrap", "Tauri": "tauri",
     "Svelte": "svelte", ".NET / WinForms": "dotnet", "Flutter": "flutter", "MySQL": "mysql",
     "SQL Server": "microsoftsqlserver", "Docker": "docker", "Cloudflare": "cloudflare",
-    "Git": "git", "Postman": "postman", "VS Code": "visualstudiocode",
-    "Visual Studio": "visualstudio",
+    "Git": "git", "Postman": "postman",
 }
 CUSTOM_ICONS = {
     # satranç piyonu: Pawn dili adını buradan alır
@@ -215,7 +214,7 @@ STACK = [
         ("desktop", ["Tauri", "Svelte", ".NET / WinForms"], ""),
         ("mobile", ["Flutter"], ""),
         ("data", ["MySQL", "SQL Server"], ""),
-        ("infra", ["Docker", "Cloudflare", "Git", "Postman", "VS Code", "Visual Studio"], ""),
+        ("infra", ["Docker", "Cloudflare", "Git", "Postman"], ""),
     ]),
 ]
 
